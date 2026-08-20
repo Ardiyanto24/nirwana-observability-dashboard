@@ -1,10 +1,5 @@
 import type { WaterfallRow as WaterfallRowData } from "@/lib/trace-tree";
-
-function humanizeDuration(ms: number | null): string {
-  if (ms === null) return "?";
-  if (ms < 1000) return `${ms}ms`;
-  return `${(ms / 1000).toFixed(2)}s`;
-}
+import { humanizeDuration } from "@/lib/format";
 
 // Satu baris waterfall, murni presentasional (Milestone 5.3, decisions.md
 // Keputusan 3) - tidak tahu apa-apa soal tree/rekursi, itu sudah dituntaskan
