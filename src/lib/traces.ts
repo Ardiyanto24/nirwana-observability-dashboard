@@ -30,3 +30,26 @@ export async function getTraceWithSpans(traceId: string): Promise<TraceDetail | 
     tree: buildSpanTree(spanRows),
   };
 }
+
+export type TraceListFilters = {
+  status?: string;
+  role_title?: string;
+  session_id?: string;
+};
+
+/**
+ * Daftar trace, terbaru dulu, dengan filter opsional (Milestone 5.3,
+ * decisions.md Keputusan 5) - filter diterapkan di SISI SQL (fragment
+ * dinamis, bukan fetch-semua-lalu-filter-JS), konsisten filosofi
+ * getTraceWithSpans() (push logic ke DB).
+ */
+export async function listTraces(filters?: TraceListFilters): Promise<Trace[]> {
+  return sql<Trace[]>`
+    SELECT * FROM traces
+    WHERE 1=1
+      ${filters?.status ? sql`AND status = ${filters.status}` : sql``}
+      ${filters?.role_title ? sql`AND role_title = ${filters.role_title}` : sql``}
+      ${filters?.session_id ? sql`AND session_id = ${filters.session_id}` : sql``}
+    ORDER BY started_at DESC
+  `;
+}
