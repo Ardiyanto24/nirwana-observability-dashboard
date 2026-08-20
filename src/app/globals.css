@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/* Fixed dark theme (Milestone 5.3, decisions.md Keputusan 8) - ini
+   dashboard observability, selalu gelap by design, TIDAK mengikuti
+   prefers-color-scheme OS (konvensi dashboard monitoring sejenis di
+   ekosistem project ini, dan prinsip "identik dengan Grafana" yang
+   defaultnya juga gelap). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -10,13 +15,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
