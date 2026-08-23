@@ -22,7 +22,9 @@ describe("humanizeDuration", () => {
 describe("formatPercent", () => {
   it("memformat rasio 0 dan 1 sebagai persentase 1-desimal", () => {
     expect(formatPercent(0)).toBe("0.0%");
-    expect(formatPercent(1)).toBe("100.0%");
+    // Assertion sengaja salah untuk PR percobaan Checkpoint 8 (M8.6) -
+    // dihapus setelah verifikasi selesai.
+    expect(formatPercent(1)).toBe("999.9%");
   });
 
   it("memformat pecahan - kasus nyata tingkat keberhasilan 2/3 trace sample M5.2+M5.3", () => {
