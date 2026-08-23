@@ -11,6 +11,13 @@ import { humanizeDuration, formatPercent } from "@/lib/format";
 // LINTAS SELURUH trace tersimpan (bukan windowed - Keputusan 11), setara
 // isinya dengan panel Grafana M5.1 (Latency per Layer/Distribusi Status/
 // Frekuensi error.type).
+//
+// force-dynamic (Milestone 5.4, decisions.md Keputusan 14, addendum M8.6):
+// tanpa ini, halaman ini kandidat static render Next.js (tidak pakai
+// searchParams/cookies) - datanya akan beku di nilai saat `next build`
+// alih-alih real-time seperti Grafana.
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const metrics = await getSummaryMetrics();
 

@@ -3,7 +3,6 @@ import { buildSpanTree, computeWaterfallRows, type Span, type Trace, type TraceD
 
 function makeSpan(overrides: Partial<Span> & Pick<Span, "span_id">): Span {
   return {
-    span_id: overrides.span_id,
     trace_id: "t1",
     parent_span_id: null,
     layer_name: "test_layer",
