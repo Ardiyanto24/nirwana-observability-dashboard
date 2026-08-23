@@ -11,3 +11,13 @@ export function humanizeDuration(ms: number | null): string {
 export function formatPercent(ratio: number): string {
   return `${(ratio * 100).toFixed(1)}%`;
 }
+
+// Pelanggaran eslint SENGAJA untuk PR percobaan Checkpoint 7 (Milestone
+// 8.6) - hook dipanggil kondisional, melanggar react-hooks/rules-of-hooks
+// (severity error, bukan warning). Dihapus setelah verifikasi selesai.
+import { useState } from "react";
+export function TrialBadHookUsage(condition: boolean) {
+  if (condition) {
+    useState(0);
+  }
+}
