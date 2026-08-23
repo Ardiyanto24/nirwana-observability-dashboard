@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dashboard Observability — AI Chatbot RBAC Nirwana Hospitality Group
 
-## Getting Started
+Dashboard publik (PIC 5) untuk trace dan span observability sistem AI Chatbot RBAC. Isinya identik dengan dashboard privat Grafana ([`infra/observability/`](../infra/observability/) di repo `nirwana-chatbot`), bukan versi ringkas — pemisahan murni alasan operasional (keterbatasan publish gratis Grafana Cloud), bukan alasan privasi data.
 
-First, run the development server:
+Next.js App Router + TypeScript + Tailwind, membaca langsung dari Supabase Postgres lewat role read-only `nirwana_dashboard_reader` (least-privilege, terpisah dari kredensial backend Python).
+
+## Menjalankan Lokal
 
 ```bash
+npm install
+cp .env.local.example .env.local   # isi DATABASE_URL (lihat komentar di file itu)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Struktur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` — halaman: `/` (Ringkasan), `/traces` (daftar+filter), `/traces/[traceId]` (waterfall).
+- `src/lib/` — koneksi DB (`db.ts`), query per-trace (`traces.ts`), query agregat lintas-trace (`summary.ts`), util (`format.ts`, `trace-tree.ts`).
+- `src/components/` — komponen UI (`StatCard`, `Table`, `Badge`, `Waterfall`, `Nav`).
 
-## Learn More
+## CI/CD
 
-To learn more about Next.js, take a look at the following resources:
+`.github/workflows/ci.yml` menjalankan `eslint`+`vitest`+`next build` pada tiap push/PR ke `main` (Milestone 8.6, `nirwana-chatbot`). Deploy otomatis lewat integrasi Git Vercel — push ke `main` men-deploy production, PR mendapat deploy preview otomatis.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dokumentasi Lengkap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Keputusan desain, riwayat milestone (M5.2-M5.4, M8.6), dan katalog keterbatasan yang diterima ada di repo `nirwana-chatbot` (`milestones/`, `docs/`) — `dashboard/` sengaja jadi repo Git terpisah (lihat `milestones/5.2-skema-data-koneksi-nextjs-supabase/decisions.md` Keputusan 1).
